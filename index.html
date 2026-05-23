@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Funky Luxury Celebration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:wght@400;700&family=Roboto:wght@300&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --gold-shine: #f9eac3;
+            --deep-purple: #1a0b2e;
+            --neon-pink: #ff00cc;
+            --neon-blue: #00ffff;
+        }
+
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background-color: var(--deep-purple);
+            font-family: 'Playfair Display', serif;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        /* --- Background Effects --- */
+        .bg-disco {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #2a1138 0%, #000 100%);
+            z-index: -2;
+        }
+        
+        .spotlight {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255, 255, 255, 0.1) 10deg, transparent 20deg);
+            animation: spin 4s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- 3D Carousel Elements --- */
+        .scene {
+            perspective: 1000px;
+            width: 100%;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .carousel {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotatecarousel 25s infinite linear;
+        }
+
+        .slide {
+            position: absolute;
+            width: 280px;
+            left: calc(50% - 140px);
+            top: calc(50% - 120px);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(255,255,255,0.1);
+            transform: rotateY(var(--rotation)) translateZ(450px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(45deg, var(--gold), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 10px rgba(255,0,204,0.5);
+        }
+
+        h2 {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 4.5rem;
+            color: var(--gold-shine);
+            margin: 10px 0;
+            text-shadow: 0 0 30px var(--gold);
+            animation: pulseText 2s infinite;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-top: 15px;
+            font-family: 'Roboto', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* --- Controls UI --- */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px 30px;
+            border-radius: 50px;
+            border: 1px solid var(--gold);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            color: white;
+            padding: 10px 15px;
+            font-family: 'Playfair Display';
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--gold), var(--neon-pink));
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        /* --- Animations --- */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotatecarousel {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        @keyframes pulseText {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* --- Music Toggle Button --- */
+        .music-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            border: 2px solid white;
+            color: var(--deep-purple);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 100;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: floatUp 5s infinite linear;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(0); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+<h3 style="font-size: 2rem; color: var(--neon-blue);">لما تدخل متنساش تدوس على ايقونة الاغاني عشان تشغل التكبيرات </h3>
+    <div class="bg-disco"></div>
+    <div class="spotlight"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <button class="music-btn" id="musicBtn" title="Play/Pause Music">🎵</button>
+
+    <!-- 3D Scene -->
+    <div class="scene">
+        <div class="carousel">
+            
+            <!-- Card 1: Main Name -->
+            <div class="slide" style="--rotation: 0deg;">
+                <h1>CELEBRATION</h1>
+                <h2 id="displayName">Welcome</h2>
+		<h2 style="font-size: 2rem; color: var(--neon-blue);">Eid-Adha Mubarak 🎉</h2>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="slide" style="--rotation: 120deg;">
+                <h1>Eid Mubarak</h1>
+                <p class="message">Happy Eid-Adha</p>
+                <h2 style="font-size: 2rem; color: var(--neon-blue);">★ ★ ★ ★ ★</h2>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="slide" style="--rotation: 240deg;">
+                <h1>Go Pray</h1>
+                <p class="message">Eid-El Adha Prayer</p>
+                <h2 style="font-size: 2rem; color: var(--neon-blue);">&Revive the Sunnah of Takbir</h2>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        
+        <a href="https://eadadha99-eid.github.io/eid-sa3ed/"><button onclick="generateLink()">GET LINK</button></a>
+    </div>
+
+    <!-- Hidden Audio -->
+    <!-- Replace src with your own song link! -->
+    <audio id="bgMusic" loop>
+        <source src="law.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        // 1. Check for name in URL immediately
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('from');
+            const displayElement = document.getElementById('displayName');
+            
+            if (guestName && guestName.trim() !== "") {
+                // Decode and display the name
+                let cleanName = decodeURIComponent(guestName);
+                displayElement.innerText = cleanName;
+                document.title = `Celebrating ${cleanName}`;
+            } else {
+                displayElement.innerText = "Welcome";
+            }
+
+            // Generate particles
+            createParticles();
+        };
+
+        // 2. Generate Link Function
+        function generateLink() {
+            const name = document.getElementById('nameInput').value.trim();
+            if(!name) {
+                alert("Please type your name first!");
+                return;
+            }
+            
+            // Get current page URL without parameters
+            const baseUrl = window.location.href.split('?')[0];
+            const finalUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(finalUrl).then(() => {
+                alert(`🔗 LINK COPIED!\n\nSend this to your friends:\n${finalUrl}`);
+            }).catch(err => {
+                console.log('Could not copy text: ', err);
+            });
+        }
+
+        // 3. Music Logic (Fixed)
+        const musicBtn = document.getElementById('musicBtn');
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', function() {
+            if (!isPlaying) {
+                // Try to play
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.innerHTML = "⏸️";
+                }).catch(e => {
+                    alert("Please add a song link in the code first! (Look for <!-- Replace src -->)");
+                });
+            } else {
+                music.pause();
+                isPlaying = false;
+                musicBtn.innerHTML = "🎵";
+            }
+        });
+
+        // 4. Create Floating Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#d4af37', '#ff00cc', '#00ffff'];
+            
+            for(let i=0; i<20; i++) {
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                p.style.animationDelay = (Math.random() * 5) + 's';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.width = Math.random() * 5 + 2 + 'px';
+                p.style.height = p.style.width;
+                container.appendChild(p);
+            }
+        }
+    </script>
+</body>
+</html>
